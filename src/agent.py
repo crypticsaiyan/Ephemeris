@@ -48,6 +48,10 @@ TRANSCRIPT_INDEXES = [indexing.TRANSCRIPT]
 VISUAL_INDEXES = [indexing.SCENE_SEMANTIC]
 TEXT_ON_SCREEN_INDEXES = [indexing.OCR]
 
+# VideoDB gates `pro` behind a paid top-up of at least $5; a free-plan account is refused it
+# outright, free credit or not. `basic` runs on any account.
+TEXT_MODEL = "basic"
+
 # Retrieval depth has to track corpus size, because a fixed depth means a correct answer
 # gets crowded out as the archive grows. Measured twice: at 58 scenes depth 5 was enough;
 # at 386 scenes recall fell to 0.767 until depth 15; at ~1500 scenes across 87 clips the
@@ -522,7 +526,7 @@ def decompose(coll, question: str, trace: Trace) -> dict:
     # `videodb_client.text_collection`.
     raw = vc.text_collection().generate_text(
         prompt=DECOMPOSE_PROMPT.format(question=question),
-        model_name="pro",
+        model_name=TEXT_MODEL,
         response_type="json",
     )
     plan = _parse_json(raw)
@@ -966,7 +970,7 @@ def synthesize(coll, question: str, evidence: list[Evidence], trace: Trace) -> d
     raw = vc.text_collection().generate_text(
         prompt=SYNTHESIS_PROMPT.format(question=question, evidence=format_evidence(evidence),
                                        count=len(evidence)),
-        model_name="pro",
+        model_name=TEXT_MODEL,
         response_type="json",
     )
     result = _parse_json(raw)
