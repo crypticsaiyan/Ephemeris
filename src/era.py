@@ -31,7 +31,7 @@ import json
 import re
 from typing import Any
 
-MODEL = "pro"
+MODEL = "basic"
 MAX_TRANSCRIPT_CHARS = 12000
 
 ERA_MIN = 1957
